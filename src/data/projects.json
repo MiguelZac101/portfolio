@@ -1,5 +1,21 @@
 [
     {
+        "title": "Dota 2 Ability Sound Quiz",
+        "desc": "An interactive web-based audio trivia game centered on the sound effects of Dota 2 hero abilities, developed using Next.js 16, React 19, and TypeScript. In each game, you must complete 10 rounds by listening to an ability's sound effect, analyzing its waveform in real time, and selecting the correct answer from 4 available options.",
+        "image": "/projects/dota2-ability-sound-quiz.png",
+        "imageWidth": 1337,
+        "imageHeight": 943,
+        "demo": "https://dota2-ability-sound-quiz.vercel.app/",
+        "repo": "https://github.com/MiguelZac101/dota2-ability-sound-quiz",
+        "loom_id" : "",
+        "tech": [
+            "React",
+            "Nextjs",   
+            "TypeScript",
+            "Tailwind CSS"
+        ]
+    },
+    {
         "title": "Futbol Manager",
         "desc": "Football Manager helps you organize lightning championships with date generation, rest days, results, reusable referees and pitches with location.",
         "image": "/projects/futbol-manager.webp",
