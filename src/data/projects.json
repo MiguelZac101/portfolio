@@ -1,4 +1,22 @@
 [
+        {
+        "title": "BOYCOTT — Smash Burgers",
+        "desc": "A high-impact editorial landing page built for BOYCOTT Smash Burgers using Next.js 16, React 19, TypeScript, and GSAP ScrollTrigger. It features dual-speed parallax scrolling with dynamic navbar collision, a 3D interactive oval card deck for the menu, an infinite SVG text zoom mask, animated metrics, and adaptive mobile media optimization.",
+        "image": "/projects/boycott-smash-burger.png",
+        "imageWidth": 1280,
+        "imageHeight": 800,
+        "demo": "https://boycott-smash-burger.vercel.app/",
+        "repo": "https://github.com/MiguelZac101/boycott",
+        "loom_id": "",
+        "tech": [
+            "React",
+            "Nextjs",
+            "TypeScript",
+            "Tailwind CSS",
+            "GSAP"
+        ]
+    },
+
     {
         "title": "Dota 2 Ability Sound Quiz",
         "desc": "An interactive web-based audio trivia game centered on the sound effects of Dota 2 hero abilities, developed using Next.js 16, React 19, and TypeScript. In each game, you must complete 10 rounds by listening to an ability's sound effect, analyzing its waveform in real time, and selecting the correct answer from 4 available options.",
