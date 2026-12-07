@@ -40,36 +40,18 @@ const { title, description, developerName, developerDescription } = Astro.props;
         position: fixed;
         inset: 0;
         z-index: 9999;
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+        background: #0B1F3A;
         color: #F5F3EE;
         font-family: system-ui, sans-serif;
-      }
-
-      .page-loader-panel {
-        position: absolute;
-        box-sizing: border-box;
-        left: 0;
-        width: 100%;
-        height: 50%;
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        background: #0B1F3A;
-        text-align: center;
-        transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1);
-        will-change: transform;
-      }
-
-      .page-loader-top {
-        top: 0;
-        justify-content: flex-end;
-        padding: 0 1.5rem 0.35rem;
-      }
-
-      .page-loader-bottom {
-        bottom: 0;
-        justify-content: flex-start;
-        padding: 0.35rem 1.5rem 0;
+        opacity: 1;
+        transition: opacity 0.8s ease-out;
+        will-change: opacity;
       }
 
       .page-loader-name {
@@ -77,43 +59,28 @@ const { title, description, developerName, developerDescription } = Astro.props;
         font-weight: 700;
         letter-spacing: -0.04em;
         line-height: 1.1;
+        margin-bottom: 0.5rem;
+        display: block;
       }
 
       .page-loader-description {
         color: var(--color-accent, #E87524);
         font-size: clamp(0.95rem, 2.8vw, 1.3rem);
         line-height: 1.5;
-      }
-
-      .page-loader-name,
-      .page-loader-description {
         display: block;
-        transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
-        will-change: transform;
       }
 
-      html.page-text-moving .page-loader-name {
-        transform: translateX(var(--page-loader-text-shift, 0px));
+      /* Al abrirse, todo el bloque se desvanece suavemente */
+      html.page-opening #page-loader {
+        opacity: 0;
+        pointer-events: none;
       }
-
-      html.page-text-moving .page-loader-description {
-        transform: translateX(var(--page-loader-text-shift, 0px));
-      }
-
-      html.page-opening .page-loader-top {
-        transform: translateY(-100%);
-      }
-
-      html.page-opening .page-loader-bottom {
-        transform: translateY(100%);
-      }
-
     </style>
+
     <script is:inline>
       document.documentElement.classList.add('page-loading');
       const loadingStarted = Date.now();
       let pageOpening = false;
-      let textExitTimeout;
 
       const loadingTimeout = window.setTimeout(() => {
         console.error('Page loading timed out; displaying the content.');
@@ -124,61 +91,30 @@ const { title, description, developerName, developerDescription } = Astro.props;
         if (pageOpening) return;
         pageOpening = true;
         window.clearTimeout(loadingTimeout);
+        
         const loader = document.getElementById('page-loader');
-        const topPanel = loader?.querySelector('.page-loader-top');
+
         const finish = () => {
-          window.clearTimeout(textExitTimeout);
           document.documentElement.classList.remove('page-loading', 'page-opening');
           loader?.remove();
         };
 
-        if (!topPanel) {
+        if (!loader) {
           finish();
           return;
         }
 
-        const openPanels = () => {
-          window.clearTimeout(textExitTimeout);
-          const cleanupTimeout = window.setTimeout(finish, 1500);
-          topPanel.addEventListener('transitionend', (event) => {
-            if (event.target === topPanel && event.propertyName === 'transform') {
-              window.clearTimeout(cleanupTimeout);
-              finish();
-            }
-          }, { once: true });
-          topPanel.getBoundingClientRect();
-          document.documentElement.classList.add('page-opening');
-        };
+        const cleanupTimeout = window.setTimeout(finish, 900);
 
-        if (window.matchMedia('(max-width: 767px)').matches) {
-          openPanels();
-          return;
-        }
-
-        const topText = loader.querySelector('.page-loader-name');
-        const bottomText = loader.querySelector('.page-loader-description');
-        if (!topText || !bottomText) {
-          openPanels();
-          return;
-        }
-
-        const viewportWidth = document.documentElement.clientWidth;
-        const textEdgeMargin = Math.min(24, viewportWidth / 2);
-        topText.style.setProperty(
-          '--page-loader-text-shift',
-          `${textEdgeMargin - topText.getBoundingClientRect().left}px`
-        );
-        bottomText.style.setProperty(
-          '--page-loader-text-shift',
-          `${viewportWidth - textEdgeMargin - bottomText.getBoundingClientRect().right}px`
-        );
-        topText.addEventListener('transitionend', (event) => {
-          if (event.target === topText && event.propertyName === 'transform') {
-            openPanels();
+        loader.addEventListener('transitionend', (event) => {
+          if (event.target === loader && event.propertyName === 'opacity') {
+            window.clearTimeout(cleanupTimeout);
+            finish();
           }
         }, { once: true });
-        textExitTimeout = window.setTimeout(openPanels, 1000);
-        document.documentElement.classList.add('page-text-moving');
+
+        loader.getBoundingClientRect();
+        document.documentElement.classList.add('page-opening');
       }
 
       window.addEventListener('load', () => {
@@ -191,12 +127,8 @@ const { title, description, developerName, developerDescription } = Astro.props;
   </head>
   <body>
     <div id="page-loader" role="status" aria-label="Cargando página">
-      <div class="page-loader-panel page-loader-top" aria-hidden="true">
-        <span class="page-loader-name">{developerName}</span>
-      </div>
-      <div class="page-loader-panel page-loader-bottom" aria-hidden="true">
-        <span class="page-loader-description">{developerDescription}</span>
-      </div>
+      <span class="page-loader-name" aria-hidden="true">{developerName}</span>
+      <span class="page-loader-description" aria-hidden="true">{developerDescription}</span>
     </div>
     <div id="page-content">
       <slot />
