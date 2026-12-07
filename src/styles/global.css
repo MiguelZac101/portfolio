@@ -3,19 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #0B1F3A;
-  --color-secondary: #F5F3EE;
+  /* Fondo: Negro profundo moderno */
+  --color-primary: #09090B;
+  --rgb-primary: 9 9 11;
+
+  /* Texto: Blanco nítido */
+  --color-secondary: #FAFAFA;
+  --rgb-secondary: 250 250 250;
+
+  /* Tu acento naranja original (destaca con fuerza sobre el negro) */
   --color-accent: #E87524;
-  --color-secondary-muted: #DADDE2;
-  --color-primary-muted: #5F6C7A;
-  --color-primary-faint: #66717E;
-  --rgb-primary: 11 31 58;
-  --rgb-secondary: 245 243 238;
   --rgb-accent: 232 117 36;
-  --rgb-secondary-muted: 218 221 226;
-  --rgb-primary-muted: 95 108 122;
-  --rgb-primary-faint: 102 113 126;
+
+  /* Grises neutros para jerarquía visual */
+  --color-secondary-muted: #A1A1AA;
+  --rgb-secondary-muted: 161 161 170;
+
+  --color-primary-muted: #141416;
+  --rgb-primary-muted: 20 20 22;
+
+  --color-primary-faint: #27272A;
+  --rgb-primary-faint: 39 39 42;
 }
+
+
+
+
+
 
 html {
   scroll-behavior: smooth;
@@ -38,24 +52,28 @@ body {
 }
 
 .image-placeholder {
-  background-color: #1B304B;
-  color: var(--color-secondary);
+  background-color: var(--color-primary-muted);
+  color: var(--color-secondary-muted);
 }
 
 .portfolio-card {
-  background: transparent;
+  background: var(--color-primary-muted);
   color: var(--color-secondary);
-  border-color: var(--color-secondary);
-  transition: border-color .2s;
+  border: 1px solid var(--color-primary-faint);
+  transition: border-color .2s ease, transform .2s ease;
 }
 
 .portfolio-card:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-accent); /* Aquí brilla tu naranja */
 }
 
 .project-card {
-  border-color: #537291;
+  border-color: var(--color-primary-faint);
 }
+
+
+
+
 
 .portfolio-footer {
   background: var(--color-primary);
