@@ -38,11 +38,10 @@ const { item } = Astro.props;
 
 			<img
 				data-journey-img
-				src={item.image}
+				data-src={item.image}
 				alt={item.resource_label}
 				width={item.imageWidth}
 				height={item.imageHeight}
-				loading="lazy"
 				decoding="async"
 				onload="this.classList.remove('opacity-0'); this.previousElementSibling?.remove();"
 				class="relative z-10 object-cover w-full h-full transition-opacity duration-300 opacity-0 group-hover:opacity-80"
@@ -57,15 +56,42 @@ const { item } = Astro.props;
 </div>
 
 <script>
-	function revealJourneyImages() {
-		document.querySelectorAll<HTMLImageElement>('[data-journey-img]').forEach((img) => {
-			if (img.complete) {
-				img.classList.remove('opacity-0');
-				img.previousElementSibling?.remove();
+	function initLazyJourneyImages() {
+		const images = document.querySelectorAll<HTMLImageElement>('[data-journey-img]');
+
+		const observer = new IntersectionObserver(
+			(entries, obs) => {
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+
+					const img = entry.target as HTMLImageElement;
+					const src = img.dataset.src;
+
+					if (src) {
+						img.src = src;
+						img.removeAttribute('data-src');
+
+						if (img.complete && img.naturalWidth > 0) {
+							img.classList.remove('opacity-0');
+							img.previousElementSibling?.remove();
+						}
+					}
+
+					obs.unobserve(img);
+				});
+			},
+			{
+				rootMargin: '100px 0px',
+			}
+		);
+
+		images.forEach((img) => {
+			if (img.dataset.src) {
+				observer.observe(img);
 			}
 		});
 	}
 
-	revealJourneyImages();
-	document.addEventListener('astro:page-load', revealJourneyImages);
+	initLazyJourneyImages();
+	document.addEventListener('astro:page-load', initLazyJourneyImages);
 </script>
