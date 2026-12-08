@@ -90,3 +90,23 @@ body {
     scroll-behavior: auto;
   }
 }
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--color-primary-muted) 25%,
+    #3f3f46 50%,
+    var(--color-primary-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s infinite linear;
+}
+
+@keyframes skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

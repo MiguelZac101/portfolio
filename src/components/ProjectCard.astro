@@ -14,17 +14,36 @@ const { title, desc, image, imageWidth, imageHeight, demo, loom_id, repo, tech }
 const modalId = `modal-${title.replace(/\s+/g, '-').toLowerCase()}`;
 ---
 <article class="group portfolio-card project-card rounded-xl p-5 !bg-accent/10">
+    <!-- Contenedor con aspect-ratio dinámico para reservar espacio exacto -->
+    <div
+    class="relative w-full rounded-lg mb-3 overflow-hidden bg-[var(--color-primary-muted)] ring-1 ring-white/10"
+    style={`aspect-ratio: ${imageWidth} / ${imageHeight};`}
+>
+    <!-- Skeleton puro con efecto shimmer -->
+    <div
+        data-project-skeleton
+        class="absolute inset-0 skeleton-shimmer"
+        aria-hidden="true"
+    ></div>
+
     <img
+        data-project-img
         src={image}
         alt={`Screenshot de ${title}`}
         width={imageWidth}
         height={imageHeight}
-        class="image-placeholder w-full h-auto rounded-lg mb-3 object-cover"
+        onload="this.classList.remove('opacity-0'); this.previousElementSibling?.remove();"
+        class="relative z-10 object-cover w-full h-full transition-opacity duration-300 opacity-0"
         loading="lazy"
         decoding="async"
     />
-    <h3 class="text-xl font-semibold mb-2">{title}</h3>
-    <p class="text-secondary mb-4 text-sm leading-relaxed">{desc}</p>
+</div>
+
+
+
+
+    <h3 class="mb-2 text-xl font-semibold">{title}</h3>
+    <p class="mb-4 text-sm leading-relaxed text-secondary">{desc}</p>
     <div class="flex flex-wrap gap-2 mb-5">
         {tech.map((t) => (
             <span class="text-xs bg-primary border border-secondary/20 px-2.5 py-1 rounded-md text-secondary">
@@ -35,18 +54,18 @@ const modalId = `modal-${title.replace(/\s+/g, '-').toLowerCase()}`;
     <div class="flex flex-wrap items-center gap-5">
         {demo && (
             <a href={demo} target="_blank" rel="noopener noreferrer"
-                class="bg-accent text-primary text-sm font-semibold px-4 py-2 rounded-md hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors">
+                class="px-4 py-2 text-sm font-semibold transition-colors rounded-md bg-accent text-primary hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                 Live Demo →
             </a>
         )}
         <a href={repo} target="_blank" rel="noopener noreferrer"
-            class="text-secondary text-sm font-medium hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors">
+            class="text-sm font-medium transition-colors text-secondary hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             GitHub →
         </a>
         {loom_id && (
             <button
                 data-modal={modalId}
-                class="text-secondary text-sm font-medium hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors cursor-pointer">
+                class="text-sm font-medium transition-colors cursor-pointer text-secondary hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                 Preview →
             </button>
         )}
@@ -56,18 +75,18 @@ const modalId = `modal-${title.replace(/\s+/g, '-').toLowerCase()}`;
 {loom_id && (
     <div id={modalId} class="fixed inset-0 bg-primary/95 z-50 hidden items-center justify-center !mt-0">
         <div class="relative w-full max-w-5xl mx-4">
-            <button data-close={modalId} class="absolute -top-8 right-0 text-secondary text-sm">
+            <button data-close={modalId} class="absolute right-0 text-sm -top-8 text-secondary">
                 ✕ Cerrar
             </button>
             <div class="relative w-full aspect-video">
-                <div class="loading-spinner absolute inset-0 rounded-lg bg-secondary-muted animate-pulse flex items-center justify-center">
-                    <div class="w-12 h-12 border-4 border-secondary-muted border-t-accent rounded-full animate-spin" />
+                <div class="absolute inset-0 flex items-center justify-center rounded-lg loading-spinner bg-secondary-muted animate-pulse">
+                    <div class="w-12 h-12 border-4 rounded-full border-secondary-muted border-t-accent animate-spin" />
                 </div>
                 <iframe
                     data-src={`https://www.loom.com/embed/${loom_id}`}
                     frameborder="0"
                     allowfullscreen
-                    class="absolute inset-0 w-full h-full rounded-lg opacity-0 transition-opacity duration-300"
+                    class="absolute inset-0 w-full h-full transition-opacity duration-300 rounded-lg opacity-0"
                 />
             </div>
         </div>
@@ -75,6 +94,19 @@ const modalId = `modal-${title.replace(/\s+/g, '-').toLowerCase()}`;
 )}
 
 <script>
+    // Revelar imágenes de proyectos que ya estén en caché
+    function revealProjectImages() {
+        document.querySelectorAll<HTMLImageElement>('[data-project-img]').forEach((img) => {
+            if (img.complete) {
+                img.classList.remove('opacity-0');
+                img.previousElementSibling?.remove();
+            }
+        });
+    }
+
+    revealProjectImages();
+    document.addEventListener('astro:page-load', revealProjectImages);
+
     document.querySelectorAll('[data-modal]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-modal')!
