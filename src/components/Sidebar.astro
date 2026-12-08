@@ -13,28 +13,29 @@ const socials = [
 
 <aside class="space-y-6 lg:sticky lg:top-24 lg:h-fit portfolio-sidebar">
 	<div class="flex justify-center">
-		<!-- Contenedor con el fondo muted de tu paleta -->
-		<div class="relative w-56 h-56 rounded-full overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.5)] bg-[var(--color-primary-muted)]">
-			<!-- Skeleton animado usando tu tono faint -->
-			<div
-				id="avatar-skeleton"
-				class="absolute inset-0 bg-[var(--color-primary-faint)] animate-pulse"
-				aria-hidden="true"
-			></div>
+	<!-- Contenedor con borde sutil y sombra profunda -->
+	<div class="relative w-56 h-56 rounded-full overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.5)] bg-[var(--color-primary-muted)] ring-1 ring-white/10">
+		<!-- Skeleton con la clase global shimmer -->
+		<div
+			id="avatar-skeleton"
+			class="absolute inset-0 skeleton-shimmer"
+			aria-hidden="true"
+		></div>
 
-			<img
-				id="avatar-img"
-				src="/foto.webp"
-				alt={developerName}
-				width="300"
-				height="300"
-				loading="eager"
-				fetchpriority="high"
-				onload="this.classList.remove('opacity-0'); document.getElementById('avatar-skeleton')?.remove();"
-				class="relative z-10 object-cover w-full h-full transition-opacity duration-300 opacity-0"
-			/>
-		</div>
+		<img
+			id="avatar-img"
+			src="/foto.webp"
+			alt={developerName}
+			width="300"
+			height="300"
+			loading="eager"
+			fetchpriority="high"
+			onload="this.classList.remove('opacity-0'); document.getElementById('avatar-skeleton')?.remove();"
+			class="relative z-10 object-cover w-full h-full transition-opacity duration-300 opacity-0"
+		/>
 	</div>
+</div>
+
 
 	<div>
 		<h1 class="text-3xl font-bold tracking-tight">{developerName}</h1>
