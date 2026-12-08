@@ -7,14 +7,14 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<div class="portfolio-card relative p-4 border rounded-xl">
+<div class="relative p-4 border portfolio-card rounded-xl">
 	<p class="mb-2 text-xs text-secondary">{item.date}</p>
 	{
-    item.in_progress && (
-		<span class="absolute top-4 right-4 text-xs bg-primary text-secondary border border-accent px-2 py-0.5 rounded-full">
-			In progress
-		</span>
-    )
+		item.in_progress && (
+			<span class="absolute top-4 right-4 text-xs bg-primary text-secondary border border-accent px-2 py-0.5 rounded-full">
+				In progress
+			</span>
+		)
 	}
 	<h3 class="mb-1 text-base font-semibold">{item.title}</h3>
 	<p class="mb-3 text-xs leading-relaxed text-secondary">{item.description}</p>
@@ -24,19 +24,48 @@ const { item } = Astro.props;
 		rel="noopener noreferrer"
 		class="block group"
 	>
-		<img
-			src={item.image}
-			alt={item.resource_label}
-			width={item.imageWidth}
-			height={item.imageHeight}
-			loading="lazy"
-			decoding="async"
-			class="image-placeholder object-cover w-full h-auto mb-2 transition-opacity rounded-lg group-hover:opacity-80"
-		/>
-		<p class="text-xs transition-colors text-secondary group-hover:text-accent underline decoration-accent underline-offset-2">
+		<!-- Contenedor con proporción reservada y borde sutil -->
+		<div
+			class="relative w-full mb-2 overflow-hidden rounded-lg bg-[var(--color-primary-muted)] ring-1 ring-white/10"
+			style={`aspect-ratio: ${item.imageWidth} / ${item.imageHeight};`}
+		>
+			<!-- Skeleton con la clase global shimmer -->
+			<div
+				data-journey-skeleton
+				class="absolute inset-0 skeleton-shimmer"
+				aria-hidden="true"
+			></div>
+
+			<img
+				data-journey-img
+				src={item.image}
+				alt={item.resource_label}
+				width={item.imageWidth}
+				height={item.imageHeight}
+				loading="lazy"
+				decoding="async"
+				onload="this.classList.remove('opacity-0'); this.previousElementSibling?.remove();"
+				class="relative z-10 object-cover w-full h-full transition-opacity duration-300 opacity-0 group-hover:opacity-80"
+			/>
+		</div>
+
+		<p class="text-xs underline transition-colors text-secondary group-hover:text-accent decoration-accent underline-offset-2">
 			{item.resource_label}
 		</p>
 		<p class="text-xs text-secondary">{item.channel}</p>
 	</a>
-
 </div>
+
+<script>
+	function revealJourneyImages() {
+		document.querySelectorAll<HTMLImageElement>('[data-journey-img]').forEach((img) => {
+			if (img.complete) {
+				img.classList.remove('opacity-0');
+				img.previousElementSibling?.remove();
+			}
+		});
+	}
+
+	revealJourneyImages();
+	document.addEventListener('astro:page-load', revealJourneyImages);
+</script>
