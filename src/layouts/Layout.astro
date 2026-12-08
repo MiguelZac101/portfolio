@@ -20,10 +20,7 @@ const { title, description, developerName, developerDescription } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <style is:inline>
-      html {
-        background: #0B1F3A;
-      }
-
+     
       #page-loader {
         display: none;
       }
@@ -46,8 +43,8 @@ const { title, description, developerName, developerDescription } = Astro.props;
         justify-content: center;
         padding: 1.5rem;
         text-align: center;
-        background: #0B1F3A;
-        color: #F5F3EE;
+        background: var(--color-primary);
+        color: var(--color-secondary);
         font-family: system-ui, sans-serif;
         opacity: 1;
         transition: opacity 0.8s ease-out;
@@ -64,7 +61,7 @@ const { title, description, developerName, developerDescription } = Astro.props;
       }
 
       .page-loader-description {
-        color: var(--color-accent, #E87524);
+        color: var(--color-accent);
         font-size: clamp(0.95rem, 2.8vw, 1.3rem);
         line-height: 1.5;
         display: block;
